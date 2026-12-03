@@ -17,7 +17,7 @@ export class UserListComponent implements OnInit {
   newName = signal<string>('');
   newEmail = signal<string>('');
 
-  // Requisito 2: filtro calcolato con computed
+  // Requisito 2: filtro calcolato con computed filtro di ricerca utente
   filteredUsers = computed(() => {
     const term = this.searchTerm().toLowerCase();
     return this.userService.users().filter(u =>
@@ -27,7 +27,7 @@ export class UserListComponent implements OnInit {
 
   // Requisito 2: conteggio calcolato con computed
   totalCount = computed(() => this.filteredUsers().length);
-
+//caricamento degli utenti 
   ngOnInit(): void {
     this.userService.loadUsers();
   }
