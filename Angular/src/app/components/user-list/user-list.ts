@@ -16,16 +16,22 @@ export class UserListComponent implements OnInit {
 
   // Signal per gestire il testo della ricerca e i campi del form di creazione
   searchTerm = signal<string>('');
+  //bottone 5 pax
+  //showAll = signal(true);
   newName = signal<string>('');
   newEmail = signal<string>('');
 
   // Requisito 2: filtro calcolato con computed
-  filteredUsers = computed(() => {
+  filteredUsers = computed(() => { 
     const term = this.searchTerm().toLowerCase();
     return this.userService.users().filter(u =>
       u.name.toLowerCase().includes(term) || u.email.toLowerCase().includes(term)
     );
   });
+  //bottone 5 pax
+  //visibleUsers = computed(() =>
+  //this.showAll() ? this.filteredUsers() : this.filteredUsers().slice(0, 5)
+//);
 
   // Requisito 2: conteggio calcolato con computed
   // Conta quanti utenti rimangono dopo il filtro

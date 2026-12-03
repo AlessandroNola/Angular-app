@@ -45,9 +45,14 @@
   />
   <p>Totale elementi visualizzati: <strong>{{ totalCount() }}</strong></p>
 </div>
-
+<!--bottone 5 pax
+<button (click)="showAll.set(!showAll())">
+  {{ showAll() ? 'Mostra solo 5' : 'Mostra tutti' }}
+</button>
+-->
 <!-- Lista utenti -->
 <ul>
+  <!--BOTTONE 5 PAX sostituisci @for (user of visibleUsers(); track user.id) {-->
   @for (user of filteredUsers(); track user.id) {
     <li style="margin-bottom: 5px;">
       <a [routerLink]="['/users', user.id]">
