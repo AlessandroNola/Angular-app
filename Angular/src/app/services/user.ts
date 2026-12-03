@@ -6,7 +6,7 @@ import { catchError, finalize, throwError } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-//chiamata api
+//chiamata api corrette
 export class UserService {
   private http = inject(HttpClient);
   private apiUrl = 'https://jsonplaceholder.typicode.com/users';
